@@ -1,3 +1,4 @@
+import {useState} from "react";
 import Feed from "./components/Feed";
 
 const initialPosts = [
@@ -9,11 +10,21 @@ const initialPosts = [
   ];
 
 function App() {
-  
+  const [posts, setPosts] = useState(initialPosts);
+  function handleLike(id) {
+    const updatedPosts = posts.map((post) => {
+      if (post.id === id) {
+        return {...post, likes: post.likes + 1}
+      }
+      else return post
+    })
+    setPosts(updatedPosts)
+  }
+
   return (
     <>
       <h1>BTech Talks</h1>
-      <Feed posts={initialPosts} />
+      <Feed posts={posts} onLike={handleLike} />
     </>
   )
 }
