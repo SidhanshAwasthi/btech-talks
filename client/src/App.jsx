@@ -1,5 +1,6 @@
 import {useState} from "react";
 import Feed from "./components/Feed";
+import Composer from "./components/Composer";
 
 const initialPosts = [
     {id: 1, author: "Sidhansh", college: "JUIT", text: "Ram", likes: 11},
@@ -21,9 +22,17 @@ function App() {
     setPosts(updatedPosts)
   }
 
+  function handleAddPost(text) {
+    const newPost = {id: crypto.randomUUID(), author: "Aryan", 
+      college: "NIT Trichi", text, likes: 0} 
+      // [text: text] same tha islie simple [text] likh skte h
+    setPosts([newPost, ...posts])
+  }
+
   return (
     <>
       <h1>BTech Talks</h1>
+      <Composer onAddPost={handleAddPost}/>
       <Feed posts={posts} onLike={handleLike} />
     </>
   )
